@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,140,0,0.15), transparent 35%),
+      radial-gradient(circle at 85% 75%, rgba(255,107,0,0.12), transparent 40%),
+      radial-gradient(circle at 60% 15%, rgba(60,70,40,0.6), transparent 30%),
+      radial-gradient(circle at 25% 80%, rgba(40,50,30,0.7), transparent 35%),
+      linear-gradient(135deg, #0d0d0d, #1a1f13, #14161a, #0d0d0d);
+    background-size: 200% 200%, 200% 200%, 150% 150%, 150% 150%, 400% 400%;
+    animation: gradientShift 14s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.8s ease;
+  }
+  body.pink-mode {
+    background: radial-gradient(circle at 20% 20%, #ffe3ef, #ffd6e8 60%, #ffc2dc);
+    animation: none;
+  }
+  .sparkle {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.8);
+    pointer-events: none;
+    animation: twinkle 2.5s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Balloon celebration overlay */
+  .balloon-screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .balloon-screen.show { display: block; }
+
+  .balloon-screen h2 {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    text-align: center;
+    color: #d6336c;
+    font-size: 2em;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+    animation: popIn 0.8s ease;
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 75px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: floatUp linear forwards;
+  }
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    width: 2px;
+    height: 30px;
+    background: #999;
+    transform: translateX(-50%);
+  }
+
+  @keyframes floatUp {
+    to {
+      transform: translateY(-115vh) translateX(var(--drift, 0px));
+      opacity: 0.95;
+    }
+  }
+
+  /* Envelope / letter surprise */
+  .envelope-screen {
+    display: none;
+    text-align: center;
+    animation: popIn 0.6s ease;
+  }
+  .envelope-screen.show { display: block; }
+
+  .envelope {
+    font-size: 4em;
+    width: 130px;
+    height: 100px;
+    margin: 10px auto;
+    background: linear-gradient(135deg, #fff0f5, #ffe0ec);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: wiggle 1.6s ease-in-out infinite;
+    user-select: none;
+    box-shadow: 0 10px 25px rgba(214,51,108,0.25);
+    position: relative;
+  }
+  .envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, transparent 49%, rgba(214,51,108,0.15) 50%, transparent 51%);
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+  }
+
+  .letter {
+    display: none;
+    background: #fffaf9;
+    border: none;
+    border-radius: 18px;
+    padding: 28px 24px;
+    margin-top: 15px;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(214,51,108,0.15);
+    animation: unfold 0.5s ease;
+    font-family: 'Caveat', cursive;
+    font-size: 1.25em;
+    border-left: 4px solid #f783ac;
+  }
+  .letter.show { display: block; }
+
+  @keyframes unfold {
+    0% { transform: scaleY(0); opacity: 0; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+
+  .letter h3 {
+    color: #d6336c;
+    text-align: center;
+    margin-top: 0;
+    font-size: 1.6em;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+  }
+
+  .letter p {
+    color: #555;
+    line-height: 1.5;
+    font-size: 1em;
+    margin-bottom: 12px;
+  }
+
+  .signature {
+    text-align: right;
+    color: #d6336c;
+    margin-top: 15px;
+    font-size: 1.3em;
+    font-family: 'Caveat', cursive;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 28px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    z-index: 2;
+  }
+  #askScreen {
+    background: linear-gradient(135deg, rgba(20,22,18,0.9), rgba(10,10,10,0.9));
+    border: 1px solid rgba(255,140,0,0.5);
+    border-radius: 6px;
+    padding: 45px 30px 35px;
+    margin: -40px -30px;
+    box-shadow: 0 0 50px rgba(255,140,0,0.2), inset 0 0 30px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  #askScreen::before, #askScreen::after,
+  #askScreen .corner-tl, #askScreen .corner-br {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border: 3px solid #ff8c00;
+  }
+  #askScreen::before {
+    top: 8px; left: 8px;
+    border-right: none;
+    border-bottom: none;
+  }
+  #askScreen::after {
+    bottom: 8px; right: 8px;
+    border-left: none;
+    border-top: none;
+  }
+  #askScreen .tag {
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 4px;
+    color: #ff8c00;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  #askScreen h1 {
+    font-family: 'Rajdhani', sans-serif;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(255,140,0,0.7);
+    text-transform: uppercase;
+  }
+  #askScreen p.sub {
+    color: #c7c7c7;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.05em;
+  }
+  #askScreen button {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    padding: 14px 34px;
+  }
+  #askScreen #openBtn {
+    background: linear-gradient(135deg, #ff8c00, #ff6b00);
+    box-shadow: 0 6px 20px rgba(255,140,0,0.5);
+    color: #111;
+  }
+  #askScreen #notBtn {
+    background: linear-gradient(135deg, #3a3a3a, #1a1a1a);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+    color: #ff8c00;
+    border: 1px solid rgba(255,140,0,0.4);
+  }
+  #askScreen .escape-note {
+    color: #ff8c00;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+  }
+  #askScreen .cake {
+    filter: drop-shadow(0 0 10px rgba(255,140,0,0.5));
+  }
+
+  h1 {
+    color: #d6336c;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+
+  p.sub {
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 1em;
+  }
+
+  .btn-row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    height: 70px;
+  }
+
+  button {
+    padding: 14px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.15s ease, background 0.3s ease;
+  }
+
+  #openBtn {
+    background: #51cf66;
+    color: white;
+    box-shadow: 0 6px 15px rgba(81,207,102,0.4);
+  }
+  #openBtn:hover {
+    transform: scale(1.08);
+    background: #40c057;
+  }
+
+  #notBtn {
+    background: #ff6b6b;
+    color: white;
+    position: absolute;
+    box-shadow: 0 6px 15px rgba(255,107,107,0.4);
+  }
+
+  #message {
+    display: none;
+    animation: popIn 0.6s ease;
+  }
+
+  #message.show {
+    display: block;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  #message h2 {
+    color: #d6336c;
+    font-size: 1.6em;
+    margin-bottom: 15px;
+  }
+
+  #message p {
+    color: #444;
+    font-size: 1.05em;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .emoji-rain span {
+    position: fixed;
+    top: -50px;
+    font-size: 1.8em;
+    animation: fall linear forwards;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0.8;
+    }
+  }
+
+  .escape-note {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+
+  .cake {
+    font-size: 3em;
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="askScreen">
+    <div class="tag">🪂 Battlegrounds • Solo</div>
+    <div class="cake">🎯</div>
+    <h1>Incoming Drop</h1>
+    <p class="sub">Hey Shariya, before I tell you something important... do you wanna open this?</p>
+    <div class="btn-row">
+      <button id="openBtn" onclick="openMessage()">Drop In 🪂</button>
+      <button id="notBtn">Cancel 🚫</button>
+    </div>
+    <div class="escape-note" id="escNote"></div>
+  </div>
+
+  <div id="envelopeScreen" class="envelope-screen">
+    <div class="cake">🎉</div>
+    <h2 style="color:#d6336c;">You've got a surprise, Shariya!</h2>
+    <p class="sub">Tap the envelope to open it 💌</p>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p class="sub" style="margin-top:8px; font-size:0.85em; opacity:0.7; animation: bounce 1.5s ease-in-out infinite;">tap to open ✨</p>
+
+    <div class="letter" id="letter">
+      <h3>Happy Birthday, Shariya (Motii 😁)</h3>
+      <p>Congratulations Shariya, ab mai tere ko yaha se gift toh nhi bhejva sakta kyuki mere ko address bhi nhi pta. 😅</p>
+      <p>Haa jaanta hu tu mujhe dost nhi manti, but mai tujhe ek aacha dost manta hu. 🙂‍↕️</p>
+      <p>Or jo mai tere se puchta reh ta tha, vo toh bss vaise hi puch leta hu 😅</p>
+      <div class="signature">— with love, always 💌</div>
+    </div>
+  </div>
+</div>
+
+<div class="balloon-screen" id="balloonScreen"></div>
+
+<script>
+  const notBtn = document.getElementById('notBtn');
+  const btnRow = document.querySelector('.btn-row');
+  const escNote = document.getElementById('escNote');
+
+  const dodgeMessages = [
+    "Nope, not today 😌",
+    "Too slow! 😜",
+    "You can't catch me 🏃",
+    "This button believes in freedom 🕊️",
+    "Try again, champ 😂",
+    "Almost! But no 🙈",
+    "I'm quicker than your ex leaving 😅"
+  ];
+
+  function moveButton() {
+    const rowRect = btnRow.getBoundingClientRect();
+    const btnRect = notBtn.getBoundingClientRect();
+
+    const maxX = rowRect.width - btnRect.width;
+    const maxY = rowRect.height - btnRect.height;
+
+    const randX = Math.random() * Math.max(maxX, 0);
+    const randY = (Math.random() - 0.5) * Math.max(maxY, 20);
+
+    notBtn.style.left = randX + "px";
+    notBtn.style.top = randY + "px";
+
+    escNote.textContent = dodgeMessages[Math.floor(Math.random() * dodgeMessages.length)];
+  }
+
+  // Desktop: dodge on hover
+  notBtn.addEventListener('mouseenter', moveButton);
+  // Mobile: dodge on touch
+  notBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    moveButton();
+  }, { passive: false });
+  // Extra safety: dodge on click too, in case someone's fast
+  notBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    moveButton();
+  });
+
+  // Position it randomly the first time too
+  window.addEventListener('load', () => {
+    notBtn.style.position = 'absolute';
+    moveButton();
+  });
+  window.addEventListener('resize', moveButton);
+
+  function openMessage() {
+    document.getElementById('askScreen').style.display = 'none';
+    document.body.classList.add('pink-mode');
+
+    const balloonScreen = document.getElementById('balloonScreen');
+    balloonScreen.classList.add('show');
+
+    const heading = document.createElement('h2');
+    heading.textContent = '🎉 Let\'s Celebrate! 🎉';
+    balloonScreen.appendChild(heading);
+
+    launchBalloons(balloonScreen);
+    launchEmojiRain();
+    launchSparkles(balloonScreen);
+
+    // After the celebration, reveal the surprise envelope
+    setTimeout(() => {
+      balloonScreen.classList.remove('show');
+      document.getElementById('envelopeScreen').classList.add('show');
+    }, 3500);
+  }
+
+  function launchBalloons(container) {
+    const colors = ['#ff6b9d', '#ffc6d9', '#ff9ac4', '#ffe0ec', '#f783ac', '#ffb3d9'];
+    for (let i = 0; i < 25; i++) {
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 95 + 'vw';
+        b.style.background = colors[Math.floor(Math.random() * colors.length)];
+        b.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        b.style.animationDuration = (4 + Math.random() * 3) + 's';
+        container.appendChild(b);
+        setTimeout(() => b.remove(), 8000);
+      }, i * 120);
+    }
+  }
+
+  function launchEmojiRain() {
+    const emojis = ['🎉','🎈','🎂','🥳','🎁','✨','🍰'];
+    const container = document.createElement('div');
+    container.className = 'emoji-rain';
+    document.body.appendChild(container);
+
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const span = document.createElement('span');
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = (2 + Math.random() * 3) + 's';
+        span.style.fontSize = (1 + Math.random() * 1.5) + 'em';
+        container.appendChild(span);
+        setTimeout(() => span.remove(), 5000);
+      }, i * 100);
+    }
+  }
+
+  function launchSparkles(container) {
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = 3 + Math.random() * 5;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.animationDelay = (Math.random() * 2) + 's';
+      container.appendChild(s);
+      setTimeout(() => s.remove(), 5000);
+    }
+  }
+
+  function openLetter() {
+    document.getElementById('letter').classList.add('show');
+  }
+</script>
+
+</body>
+</html>
